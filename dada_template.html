@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>दादा जी की पसंद — Dada Ji Ki Pasand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sandstone:#c67a45;
+    --sandstone-dark:#7a4626;
+    --teak:#2c1c11;
+    --leaf:#41582f;
+    --marigold:#e6a13a;
+    --paper:#f1e6cd;
+    --paper-dark:#e3d3ab;
+    --brass:#c99a4d;
+    --brass-dark:#8c6a2e;
+    --cream:#f8f1e3;
+    --ink:#3a2a1a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--marigold);color:var(--teak);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      linear-gradient(100deg, rgba(30,18,10,.86) 0%, rgba(30,18,10,.5) 34%, rgba(30,18,10,.08) 62%, rgba(30,18,10,.28) 100%),
+      url("__BG_B64__") center 30%/cover no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:clamp(20px,4vw,52px);
+  }
+  .hero-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--paper);
+    font-family:'Courier Prime',monospace;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    text-transform:uppercase;
+    opacity:.85;
+  }
+  .live-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#e04b3d;
+    box-shadow:0 0 0 0 rgba(224,75,61,.6);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,75,61,.55);}
+    70%{box-shadow:0 0 0 9px rgba(224,75,61,0);}
+    100%{box-shadow:0 0 0 0 rgba(224,75,61,0);}
+  }
+  .hero-links{display:flex;gap:10px;flex-wrap:wrap;}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid rgba(241,230,205,.4);
+    color:var(--paper);
+    text-decoration:none;
+    font-size:.82rem;
+    font-weight:500;
+    backdrop-filter:blur(4px);
+    background:rgba(44,28,17,.25);
+    transition:.2s;
+  }
+  .pill:hover{background:var(--marigold);border-color:var(--marigold);color:var(--teak);}
+
+  .hero-mid{max-width:720px;}
+  .eyebrow{
+    font-family:'Courier Prime',monospace;
+    color:var(--marigold);
+    letter-spacing:.22em;
+    font-size:.74rem;
+    text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  h1.title{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    color:var(--cream);
+    font-size:clamp(3rem,9vw,6.4rem);
+    line-height:.98;
+    margin:0;
+    text-shadow:0 6px 30px rgba(0,0,0,.35);
+  }
+  .subtitle{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--paper);
+    font-size:clamp(1rem,2vw,1.3rem);
+    margin:18px 0 0;
+    max-width:520px;
+    opacity:.92;
+    line-height:1.5;
+  }
+  .hero-bottom{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  }
+  .scroll-cue{
+    color:var(--paper);
+    font-family:'Courier Prime',monospace;
+    font-size:.75rem;
+    opacity:.75;
+    display:flex;align-items:center;gap:8px;
+  }
+  .scroll-cue svg{animation:bob 1.6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  /* ---------- RADIO PLAYER ---------- */
+  .radio-wrap{
+    padding:clamp(50px,8vw,100px) clamp(20px,5vw,60px);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(198,122,69,.18), transparent 60%),
+      var(--sandstone-dark);
+    position:relative;
+    overflow:hidden;
+  }
+  .radio-wrap::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(0,0,0,.12) 1px, transparent 1px);
+    background-size:100% 3px;
+    opacity:.25;
+    pointer-events:none;
+  }
+  .section-head{
+    text-align:center;
+    max-width:600px;
+    margin:0 auto 44px;
+    position:relative;
+  }
+  .section-head .eyebrow{color:var(--marigold);text-align:center;}
+  .section-head h2{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--cream);
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    margin:6px 0 10px;
+  }
+  .section-head p{color:var(--paper-dark);font-size:.95rem;line-height:1.6;margin:0;}
+
+  .radio{
+    max-width:680px;
+    margin:0 auto;
+    background:
+      linear-gradient(160deg,#4a2e18,#2c1c11 70%);
+    border-radius:22px;
+    padding:22px;
+    box-shadow:
+      0 30px 60px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.06);
+    border:1px solid rgba(0,0,0,.4);
+    position:relative;
+  }
+  .radio::before{ /* wood grain vibe */
+    content:"";
+    position:absolute;inset:0;
+    border-radius:22px;
+    background:repeating-linear-gradient(100deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px);
+    pointer-events:none;
+  }
+  .radio-face{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:18px;
+  }
+  @media(max-width:560px){.radio-face{grid-template-columns:1fr;}}
+
+  .screen{
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+    background:#000;
+    aspect-ratio:4/3;
+    box-shadow:inset 0 0 0 6px #1a110a, inset 0 0 30px rgba(0,0,0,.8);
+  }
+  .screen iframe{
+    width:calc(100% + 4px);height:calc(100% + 60px);
+    position:absolute;top:-30px;left:-2px;
+    filter:sepia(.55) saturate(1.3) contrast(1.05) brightness(.85);
+    pointer-events:none;
+    border:0;
+  }
+  .screen-overlay{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,.55) 100%);
+    display:flex;align-items:flex-end;
+    padding:12px;
+  }
+  .screen-tag{
+    font-family:'Courier Prime',monospace;
+    color:var(--marigold);
+    font-size:.68rem;
+    letter-spacing:.1em;
+    background:rgba(0,0,0,.5);
+    padding:4px 8px;
+    border-radius:4px;
+  }
+
+  .speaker{
+    background:
+      radial-gradient(circle, rgba(0,0,0,.9) 1.5px, transparent 1.6px);
+    background-size:9px 9px;
+    border-radius:10px;
+    background-color:#1a110a;
+    box-shadow:inset 0 0 20px rgba(0,0,0,.7);
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:14px;
+  }
+  .dial{
+    background:linear-gradient(180deg,#3a2416,#221408);
+    border-radius:8px;
+    padding:10px 12px;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .now-label{
+    font-family:'Courier Prime',monospace;
+    color:var(--marigold);
+    font-size:.65rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    margin:0 0 6px;
+    opacity:.8;
+  }
+  .now-title{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--cream);
+    font-size:1.15rem;
+    line-height:1.25;
+    margin:0 0 2px;
+    min-height:1.3em;
+  }
+  .now-singer{
+    font-family:'Poppins',sans-serif;
+    color:var(--paper-dark);
+    font-size:.78rem;
+    margin:0;
+    min-height:1.1em;
+  }
+  .needle-track{
+    margin-top:10px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;position:relative;overflow:hidden;
+  }
+  .needle{
+    position:absolute;left:8%;top:0;height:100%;width:22%;
+    background:var(--marigold);border-radius:3px;
+    transition:left 2.2s ease;
+  }
+
+  .controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;}
+  .knob{
+    width:52px;height:52px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e0b877, var(--brass-dark) 75%);
+    border:2px solid #6e4f22;
+    box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 1px rgba(255,255,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#2c1c11;
+    transition:transform .15s;
+    flex-shrink:0;
+  }
+  .knob:active{transform:scale(.92);}
+  .knob.play{width:64px;height:64px;}
+  .knob svg{width:20px;height:20px;fill:#2c1c11;}
+  .knob.play svg{width:24px;height:24px;}
+
+  .led-row{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:12px;
+    font-family:'Courier Prime',monospace;font-size:.65rem;color:var(--paper-dark);letter-spacing:.1em;
+  }
+  .led{width:7px;height:7px;border-radius:50%;background:#5a4222;transition:.2s;}
+  .led.on{background:#7fd858;box-shadow:0 0 6px #7fd858;}
+
+  .hint{
+    text-align:center;color:var(--paper-dark);font-size:.72rem;margin-top:16px;font-family:'Courier Prime',monospace;opacity:.7;
+  }
+
+  /* ---------- TRACK LIST (notepad) ---------- */
+  .list-wrap{
+    padding:clamp(50px,8vw,100px) clamp(16px,5vw,60px);
+    background:var(--cream);
+  }
+  .notepad{
+    max-width:760px;margin:0 auto;
+    background:var(--paper);
+    border-radius:4px;
+    box-shadow:0 20px 50px rgba(44,28,17,.18), 0 2px 0 var(--paper-dark);
+    position:relative;
+    padding:clamp(20px,4vw,40px) clamp(18px,4vw,44px);
+    background-image:repeating-linear-gradient(transparent, transparent 47px, rgba(44,28,17,.09) 48px);
+    background-position:0 90px;
+  }
+  .notepad::before{
+    content:"";
+    position:absolute;left:clamp(28px,6vw,54px);top:0;bottom:0;width:2px;
+    background:rgba(196,74,58,.28);
+  }
+  .notepad-head{padding-bottom:14px;margin-bottom:6px;}
+  .notepad-head .eyebrow{color:var(--sandstone-dark);}
+  .notepad-head h2{
+    font-family:'Baloo 2',sans-serif;color:var(--teak);font-size:clamp(1.6rem,3.6vw,2.2rem);margin:4px 0 4px;
+  }
+  .notepad-head p{color:#6b5a44;font-size:.88rem;margin:0;}
+
+  .track{
+    display:grid;
+    grid-template-columns:34px 1fr auto;
+    align-items:center;
+    gap:14px;
+    padding:11px 0 11px 6px;
+    cursor:pointer;
+    border:none;background:none;width:100%;text-align:left;
+    font-family:'Poppins',sans-serif;
+  }
+  .track .num{
+    font-family:'Courier Prime',monospace;color:var(--sandstone-dark);font-size:.82rem;
+  }
+  .track .info{min-width:0;}
+  .track .t-title{
+    font-family:'Baloo 2',sans-serif;font-weight:600;color:var(--teak);font-size:1.02rem;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .track .t-singer{color:#7a6650;font-size:.78rem;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .track .action{
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(196,122,69,.14);color:var(--sandstone-dark);
+    transition:.2s; flex-shrink:0;
+  }
+  .track .action svg{width:14px;height:14px;fill:currentColor;}
+  .track:hover .action{background:var(--marigold);color:var(--teak);}
+  .track.playing .t-title{color:var(--sandstone-dark);}
+  .track.playing .action{background:var(--leaf);color:var(--cream);}
+  .track.ext .action{background:rgba(65,88,47,.14);color:var(--leaf);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--teak);color:var(--paper-dark);
+    padding:clamp(34px,6vw,54px) clamp(16px,5vw,60px) 30px;
+    text-align:center;
+  }
+  footer .foot-title{font-family:'Baloo 2',sans-serif;color:var(--cream);font-size:1.5rem;margin:0 0 8px;}
+  footer p{font-size:.82rem;line-height:1.7;max-width:520px;margin:0 auto 18px;opacity:.8;}
+  footer .foot-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+  footer a{color:var(--marigold);text-decoration:none;font-size:.85rem;}
+  footer a:hover{text-decoration:underline;}
+  footer .copy{font-family:'Courier Prime',monospace;font-size:.68rem;opacity:.5;margin-top:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .live-dot, .scroll-cue svg{animation:none;}
+    .needle{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-top">
+    <div class="brand"><span class="live-dot"></span> दादा जी का रेडियो — ऑन एयर</div>
+    <div class="hero-links">
+      <a class="pill" href="https://open.spotify.com/playlist/1g0ObStnohqvNXeDhyXVE7" target="_blank" rel="noopener">Spotify पर सुनें</a>
+      <a class="pill" href="#gaane">सारे गाने</a>
+    </div>
+  </div>
+
+  <div class="hero-mid">
+    <p class="eyebrow">दादा जी की पसंद · दुपहर की चाय के साथ</p>
+    <h1 class="title">दादा जी की<br>पसंद</h1>
+    <p class="subtitle">बगीचे की धूप, कप में उतरती चाय की भाप, और वही पुराने सुरीले गाने — जो दादा जी बरामदे में हर शाम बजाते हैं। यहाँ ठहरिए, कुर्सी खींचिए, और रेडियो चालू कीजिए।</p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-cue">
+      नीचे रेडियो है
+      <svg width="14" height="14" viewBox="0 0 24 24"><path fill="currentColor" d="M12 16l-6-6h12z"/></svg>
+    </div>
+    <div class="hero-links">
+      <a class="pill" href="https://music.youtube.com/" target="_blank" rel="noopener">YT Music</a>
+    </div>
+  </div>
+</section>
+
+<section class="radio-wrap" id="radio">
+  <div class="section-head">
+    <p class="eyebrow">वरांडा रेडियो</p>
+    <h2>बरामदे वाला रेडियो</h2>
+    <p>वही पुरानी लकड़ी की पेटी, वही घरघराती आवाज़ — दबाइए बटन, और दादा जी के दौर में पहुँच जाइए।</p>
+  </div>
+
+  <div class="radio">
+    <div class="radio-face">
+      <div class="screen">
+        <iframe id="ytFrame" src="" allow="autoplay; encrypted-media" title="Now playing"></iframe>
+        <div class="screen-overlay"><span class="screen-tag" id="screenTag">तैयार</span></div>
+      </div>
+      <div class="speaker">
+        <div class="dial">
+          <p class="now-label">अभी बज रहा है</p>
+          <p class="now-title" id="nowTitle">बटन दबाइए</p>
+          <p class="now-singer" id="nowSinger">—</p>
+          <div class="needle-track"><div class="needle" id="needle"></div></div>
+        </div>
+        <div>
+          <div class="controls">
+            <div class="knob" id="prevBtn" title="पिछला गाना">
+              <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </div>
+            <div class="knob play" id="playBtn" title="चलाएँ / रोकें">
+              <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div class="knob" id="nextBtn" title="अगला गाना">
+              <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg>
+            </div>
+          </div>
+          <div class="led-row"><span class="led" id="led"></span> <span id="ledText">स्टैंडबाय</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">पहला बटन दबाना ज़रूरी है — फिर रेडियो अपने-आप अगला गाना बजाता चलेगा।</p>
+  </div>
+</section>
+
+<section class="list-wrap" id="gaane">
+  <div class="notepad">
+    <div class="notepad-head">
+      <p class="eyebrow">दादा जी की लिस्ट</p>
+      <h2>पसंदीदा गाने · कुल ३० गीत</h2>
+      <p>60s–80s के वो गाने जो दादा जी सबसे ज़्यादा सुनते हैं। जिनके आगे रेडियो का निशान है, वो यहीं चलेंगे — बाकी YouTube पर खुलेंगे।</p>
+    </div>
+    <div id="trackList"></div>
+  </div>
+</section>
+
+<footer>
+  <p class="foot-title">डीलक्स सैलून नहीं, ये तो दादा जी का बरामदा है 🍵</p>
+  <p>गाने YouTube के एम्बेडेड प्लेयर से बजते हैं। यहाँ कुछ भी होस्ट नहीं है — सभी अधिकार संगीत कंपनियों, गायकों और संगीतकारों के पास सुरक्षित हैं। पूरी प्लेलिस्ट के १३७ गाने Spotify पर देखे जा सकते हैं।</p>
+  <div class="foot-links">
+    <a href="https://open.spotify.com/playlist/1g0ObStnohqvNXeDhyXVE7" target="_blank" rel="noopener">पूरी Spotify प्लेलिस्ट</a>
+    <a href="#radio">रेडियो पर वापस</a>
+  </div>
+  <p class="copy">© 2026 · दादा जी की पसंद</p>
+</footer>
+
+<script>
+const tracks = [
+  {n:1, title:"आ चल के तुझे", en:"Aa Chal Ke Tujhe", singer:"किशोर कुमार", yid:"hpHRL6ijeu4"},
+  {n:2, title:"आपकी नज़रों ने समझा", en:"Aap Ki Nazron Ne Samjha", singer:"लता मंगेशकर", yid:"Wv-VlQMD0VY"},
+  {n:3, title:"अभी न जाओ छोड़ कर", en:"Abhi Na Jao Chhod Kar", singer:"आशा भोसले, मोहम्मद रफ़ी", yid:null},
+  {n:4, title:"तेरे बिना ज़िंदगी से", en:"Tere Bina Zindagi Se", singer:"लता मंगेशकर, किशोर कुमार", yid:null},
+  {n:5, title:"इस मोड़ से जाते हैं", en:"Is Mod Se Jate Hain", singer:"लता मंगेशकर, किशोर कुमार", yid:null},
+  {n:6, title:"तुम आ गए हो नूर आ गया", en:"Tum Aa Gaye Ho Noor Aa Gaya", singer:"लता मंगेशकर, किशोर कुमार", yid:null},
+  {n:7, title:"एक अजनबी हसीना से", en:"Ek Ajnabee Haseena Se", singer:"किशोर कुमार", yid:null},
+  {n:8, title:"बाहों में चले आओ", en:"Bahon Mein Chale Aao", singer:"लता मंगेशकर", yid:null},
+  {n:9, title:"कहीं दूर जब दिन ढल जाए", en:"Kahin Door Jab Din Dhal Jaye", singer:"मुकेश", yid:"TwTeYrIP2c4"},
+  {n:10, title:"पल पल दिल के पास", en:"Pal Pal Dil Ke Paas", singer:"किशोर कुमार", yid:null},
+  {n:11, title:"जब दीप जले आना", en:"Jab Deep Jale Aana", singer:"येसुदास, हेमलता", yid:null},
+  {n:12, title:"आपकी आँखों में कुछ", en:"Aap Ki Ankhon Mein Kuch", singer:"किशोर कुमार, लता मंगेशकर", yid:null},
+  {n:13, title:"ना कोई उमंग है", en:"Na Koi Umang Hai", singer:"लता मंगेशकर", yid:null},
+  {n:14, title:"फूलों के रंग से", en:"Phoolon Ke Rang Se", singer:"किशोर कुमार", yid:null},
+  {n:15, title:"लग जा गले से फिर", en:"Lag Ja Gale Se Phir", singer:"लता मंगेशकर", yid:"fj4MnkljFXc"},
+  {n:16, title:"हुज़ूर इस क़दर", en:"Huzur Is Kadar", singer:"भूपिंदर सिंह, सुरेश वाडकर", yid:null},
+  {n:17, title:"और क्या अहदे वफ़ा", en:"Aur Kya Ahede Wafa", singer:"आशा भोसले", yid:null},
+  {n:18, title:"रोज़ रोज़ आँखों तले", en:"Roj Roj Aankhon Tale", singer:"आशा भोसले, अमित कुमार", yid:null},
+  {n:19, title:"क्या यही प्यार है", en:"Kya Yahi Pyar Hai", singer:"लता मंगेशकर", yid:null},
+  {n:20, title:"तुमको देखा तो ये ख़याल आया", en:"Tum Ko Dekha To Yeh Khayal Aaya", singer:"जगजीत सिंह, चित्रा सिंह", yid:null},
+  {n:21, title:"दो लफ़्ज़ों की है दिल की कहानी", en:"Do Lafzon Ki Hai Dil Ki Kahani", singer:"अमिताभ बच्चन, आशा भोसले", yid:null},
+  {n:22, title:"झुकी झुकी सी नज़र", en:"Jhuki Jhuki Si Nazar", singer:"जगजीत सिंह", yid:null},
+  {n:23, title:"करवटें बदलते रहे", en:"Karvaten Badalte Rahe", singer:"किशोर कुमार, लता मंगेशकर", yid:null},
+  {n:24, title:"कुछ तो लोग कहेंगे", en:"Kuchh To Log Kahenge", singer:"किशोर कुमार", yid:null},
+  {n:25, title:"मेरा जीवन कोरा कागज़", en:"Mera Jeevan Kora Kagaz", singer:"किशोर कुमार", yid:null},
+  {n:26, title:"मेरी भीगी भीगी सी", en:"Meri Bheegi Bheegi Si", singer:"किशोर कुमार", yid:null},
+  {n:27, title:"तुझसे नाराज़ नहीं ज़िंदगी", en:"Tujhse Naraz Nahin Zindagi", singer:"लता मंगेशकर", yid:null},
+  {n:28, title:"तुम इतना जो मुस्कुरा रहे हो", en:"Tum Itna Jo Muskura Rahe Ho", singer:"जगजीत सिंह", yid:null},
+  {n:29, title:"अच्छा तो हम चलते हैं", en:"Achha To Hum Chalte Hain", singer:"लता मंगेशकर, किशोर कुमार", yid:null},
+  {n:30, title:"ऐ री पवन", en:"Ae Ri Pawan", singer:"लता मंगेशकर", yid:null},
+];
+
+const listEl = document.getElementById('trackList');
+tracks.forEach((t,i)=>{
+  const row = document.createElement('button');
+  row.className = 'track' + (t.yid ? '' : ' ext');
+  row.dataset.index = i;
+  row.innerHTML = `
+    <span class="num">${String(t.n).padStart(2,'0')}</span>
+    <span class="info">
+      <div class="t-title">${t.title}</div>
+      <div class="t-singer">${t.singer} · ${t.en}</div>
+    </span>
+    <span class="action">${t.yid ? playSvg() : extSvg()}</span>
+  `;
+  row.addEventListener('click', ()=> t.yid ? playTrack(i) : openExternal(t));
+  listEl.appendChild(row);
+});
+
+function playSvg(){return '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';}
+function extSvg(){return '<svg viewBox="0 0 24 24"><path d="M14 3v2h3.59L9 13.59 10.41 15 19 6.41V10h2V3zM5 5v14h14v-7h-2v5H7V7h5V5z"/></svg>';}
+
+function openExternal(t){
+  window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(t.en + ' ' + t.singer + ' full song'), '_blank');
+}
+
+let currentIndex = -1;
+let isPlaying = false;
+const frame = document.getElementById('ytFrame');
+const nowTitle = document.getElementById('nowTitle');
+const nowSinger = document.getElementById('nowSinger');
+const screenTag = document.getElementById('screenTag');
+const led = document.getElementById('led');
+const ledText = document.getElementById('ledText');
+const needle = document.getElementById('needle');
+const playIcon = document.getElementById('playIcon');
+
+function playableIndices(){
+  return tracks.map((t,i)=>t.yid?i:null).filter(i=>i!==null);
+}
+
+function playTrack(i){
+  const t = tracks[i];
+  if(!t.yid) return;
+  currentIndex = i;
+  isPlaying = true;
+  frame.src = `https://www.youtube.com/embed/${t.yid}?autoplay=1&controls=0&rel=0&enablejsapi=1&playsinline=1`;
+  nowTitle.textContent = t.title;
+  nowSinger.textContent = t.singer + ' · ' + t.en;
+  screenTag.textContent = 'चल रहा है';
+  led.classList.add('on');
+  ledText.textContent = 'ऑन एयर';
+  playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+  needle.style.left = (10 + Math.random()*70) + '%';
+  document.querySelectorAll('.track').forEach(r=>r.classList.remove('playing'));
+  const row = document.querySelector(`.track[data-index="${i}"]`);
+  if(row) row.classList.add('playing');
+}
+
+function togglePlay(){
+  if(currentIndex === -1){
+    const first = playableIndices()[0];
+    playTrack(first);
+    return;
+  }
+  isPlaying = !isPlaying;
+  const t = tracks[currentIndex];
+  if(isPlaying){
+    frame.src = `https://www.youtube.com/embed/${t.yid}?autoplay=1&controls=0&rel=0&enablejsapi=1&playsinline=1`;
+    led.classList.add('on'); ledText.textContent = 'ऑन एयर'; screenTag.textContent = 'चल रहा है';
+    playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+  } else {
+    frame.src = '';
+    led.classList.remove('on'); ledText.textContent = 'रुका हुआ'; screenTag.textContent = 'रुका हुआ';
+    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  }
+}
+
+function step(dir){
+  const arr = playableIndices();
+  if(arr.length === 0) return;
+  let pos = arr.indexOf(currentIndex);
+  if(pos === -1) pos = 0;
+  pos = (pos + dir + arr.length) % arr.length;
+  playTrack(arr[pos]);
+}
+
+document.getElementById('playBtn').addEventListener('click', togglePlay);
+document.getElementById('nextBtn').addEventListener('click', ()=>step(1));
+document.getElementById('prevBtn').addEventListener('click', ()=>step(-1));
+
+setInterval(()=>{
+  if(isPlaying && currentIndex !== -1){
+    needle.style.left = (8 + Math.random()*76) + '%';
+  }
+}, 2600);
+</script>
+</body>
+</html>
